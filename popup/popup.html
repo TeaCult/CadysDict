@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadysDict Dashboard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-area">
+        <span class="logo-icon">✧</span>
+        <h1>CadysDict</h1>
+      </div>
+      <span class="logo-subtitle">Universal Lexicon</span>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="popup-nav">
+      <button class="nav-tab active" data-tab="search-tab">Search</button>
+      <button class="nav-tab" data-tab="history-tab">History</button>
+      <button class="nav-tab" data-tab="settings-tab">Settings</button>
+    </nav>
+
+    <!-- Tab Contents Container -->
+    <main class="popup-main">
+      
+      <!-- 1. Search Tab -->
+      <section class="tab-content active" id="search-tab">
+        <div class="search-bar">
+          <input type="text" id="manual-search-input" placeholder="Type a word to search..." autocomplete="off">
+          <button id="manual-search-btn" title="Search word">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </button>
+        </div>
+
+        <div class="search-results-area" id="search-results-area">
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <p>Look up a word manually or double-click any word on web pages to see definitions here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. History Tab -->
+      <section class="tab-content" id="history-tab">
+        <div class="history-actions">
+          <span class="history-count" id="history-count">0 words looked up</span>
+          <button class="btn-clear" id="clear-history-btn">Clear All</button>
+        </div>
+        <div class="history-list-wrapper">
+          <ul class="history-list" id="history-list">
+            <!-- Dynamically populated -->
+          </ul>
+          <div class="empty-state" id="history-empty-state">
+            <div class="empty-icon">📜</div>
+            <p>Your lookup history is currently empty.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Settings Tab -->
+      <section class="tab-content" id="settings-tab">
+        <div class="settings-group">
+          <h3>Appearance</h3>
+          <div class="setting-row" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="setting-info">
+              <label for="theme-selector" class="setting-title">Window Theme</label>
+              <span class="setting-desc">Choose the popup window style.</span>
+            </div>
+            <select id="theme-selector" style="background: rgba(0,0,0,0.2); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 6px; font-family: inherit; font-size: 13px; cursor: pointer; outline: none;">
+              <option value="dark" style="background: #1e293b; color: #f1f5f9;">Dark Premium</option>
+              <option value="light" style="background: #1e293b; color: #f1f5f9;">Clean Light</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Trigger Mode</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="toggle-dblclick" class="setting-title">Double-Click Search</label>
+              <span class="setting-desc">Instantly search when double-clicking words on pages.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-dblclick" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Active Dictionaries</h3>
+          <div class="setting-desc" style="margin-bottom: 12px;">Choose which dictionaries to include in searches.</div>
+          
+          <label class="checkbox-row">
+            <input type="checkbox" id="dict-oxford" checked>
+            <span class="checkmark"></span>
+            <div class="dict-label">
+              <span class="dict-title">Oxford Learner's Dictionary</span>
+              <span class="dict-sub">Direct scraping of Oxford definitions</span>
+            </div>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="dict-mw" checked>
+            <span class="checkmark"></span>
+            <div class="dict-label">
+              <span class="dict-title">Merriam-Webster</span>
+              <span class="dict-sub">Direct scraping of Merriam-Webster entries</span>
+            </div>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="dict-freedict" checked>
+            <span class="checkmark"></span>
+            <div class="dict-label">
+              <span class="dict-title">FreeDict API</span>
+              <span class="dict-sub">Phonetics and pronunciations backup</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="settings-footer">
+          <p>CadysDict WebExtension &bull; Version 1.0.0 &bull; Developed by Gediz</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
