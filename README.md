@@ -6,7 +6,7 @@ Designed with high aesthetics, robust drag-and-drop window capabilities, and sol
 
 ---
 
-<img src="file:///home/gediz/.config/marktext/images/2026-05-23-16-33-10-2026-05-23_16-19.jpeg" title="" alt="" width="537"> 
+<img src="screenshot.jpeg" alt="In action">
 
 ## ✨ Features
 
